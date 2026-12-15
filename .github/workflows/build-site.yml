@@ -1,0 +1,92 @@
+name: Build and publish site
+
+on:
+  push:
+    branches:
+      - source
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+        with:
+          ref: source
+          fetch-depth: 0
+
+      - name: Configure git and authentication
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+      - name: Remove legacy generated files from source branch
+        run: |
+          set -euo pipefail
+          # The first run may start from the old published branch, which still
+          # contains generated site files at the repository root. Keep the
+          # source branch focused on source files only.
+          git rm -r --quiet --ignore-unmatch -- 2025 archives css images index.html js lib
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: clean legacy build files from source branch"
+            git push origin HEAD:source
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build site
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          set -euo pipefail
+          test -f public/index.html
+          test -f public/404.html
+          test -f public/sitemap.xml
+          test -f public/images/og-cover.png
+
+      - name: Publish to main branch
+        run: |
+          set -euo pipefail
+          tar -czf /tmp/yunmo-site.tar.gz -C public .
+
+          git fetch origin main
+          rm -rf /tmp/yunmo-publish
+          git worktree add --detach /tmp/yunmo-publish FETCH_HEAD
+
+          cd /tmp/yunmo-publish
+          git ls-files -z > /tmp/yunmo-main-files.z
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              README.md|.gitignore|.github/*|CNAME) continue ;;
+            esac
+            git rm -q -- "$file"
+          done < /tmp/yunmo-main-files.z
+
+          tar -xzf /tmp/yunmo-site.tar.gz -C .
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "Site is already up to date."
+            exit 0
+          fi
+
+          git commit -m "chore: rebuild site from source"
+          git push origin HEAD:main
