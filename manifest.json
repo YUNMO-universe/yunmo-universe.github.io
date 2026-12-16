@@ -1,12 +1,12 @@
 {
-  "name": "云墨宇宙",
+  "name": "云墨",
   "short_name": "云墨",
-  "description": "云墨的个人博客，记录技术实践、学习笔记与生活思考。",
+  "description": "云墨的个人博客，记录技术实践、学习笔记、项目思考与生活随笔。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#070b16",
-  "theme_color": "#0b1220",
+  "background_color": "#050908",
+  "theme_color": "#050908",
   "icons": [
     {
       "src": "/images/icon-192.png",

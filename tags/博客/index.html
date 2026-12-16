@@ -1,324 +1,182 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#1e293b" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#1e293b">
-  <link rel="manifest" href="/manifest.json">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yunmo-universe.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"github","dark":"github-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":true,"color":"#38bdf8","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
-
-    <meta name="description" content="云墨的个人博客，记录技术实践、学习笔记、项目思考与生活随笔。">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var stored = localStorage.getItem('yunmo-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <meta name="author" content="云墨">
+<meta name="description" content="云墨的个人博客，记录技术实践、学习笔记、项目思考与生活随笔。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="云墨宇宙">
+<meta property="og:title" content="云墨">
 <meta property="og:url" content="https://yunmo-universe.github.io/tags/%E5%8D%9A%E5%AE%A2/">
-<meta property="og:site_name" content="云墨宇宙">
+<meta property="og:site_name" content="云墨">
 <meta property="og:description" content="云墨的个人博客，记录技术实践、学习笔记、项目思考与生活随笔。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://yunmo-universe.github.io/images/og-cover.png">
-<meta property="article:author" content="YunMo">
+<meta property="article:author" content="云墨">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yunmo-universe.github.io/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="云墨">
+<meta name="twitter:image:alt" content="云墨">
+
 
 
 <link rel="canonical" href="https://yunmo-universe.github.io/tags/%E5%8D%9A%E5%AE%A2/">
 
+<meta name="theme-color" content="#f3f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070b09" media="(prefers-color-scheme: dark)">
+<meta name="application-name" content="云墨">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/atom+xml" title="云墨" href="/atom.xml">
+<link rel="preload" href="/fonts/files/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/files/noto-serif-sc-111-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/files/noto-serif-sc-116-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/noto-serif-sc.css">
+<link rel="stylesheet" href="/fonts/instrument.css">
+<link rel="stylesheet" href="/css/main.css">
+<meta name="generator" content="Hexo 8.1.2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunmo-universe.github.io/#website","url":"https://yunmo-universe.github.io/","name":"云墨","description":"云墨的个人博客，记录技术实践、学习笔记、项目思考与生活随笔。","inLanguage":"zh-CN","author":{"@id":"https://yunmo-universe.github.io/#person"}},{"@type":"Person","@id":"https://yunmo-universe.github.io/#person","name":"云墨","alternateName":"YunMo","url":"https://github.com/YUNMO-universe","sameAs":["https://github.com/YUNMO-universe"]}]}</script>
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":"","permalink":"","path":"tags/博客/index.html","title":""}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>标签: 博客 | 云墨宇宙</title>
+  <title>博客 — 云墨</title>
   
-
-
-
-
-
-
-
-
-  
-<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script>
-
-  <script src="/lib/hexo-generator-searchdb/dist/search.js" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-
-
-
-
-
-  
-
-
-
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://yunmo-universe.github.io/#website",
-      "url": "https://yunmo-universe.github.io/",
-      "name": "云墨宇宙",
-      "description": "云墨的个人博客，记录技术实践、学习笔记、项目思考与生活随笔。",
-      "inLanguage": "zh-CN",
-      "author": {
-        "@id": "https://yunmo-universe.github.io/#person"
-      }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://yunmo-universe.github.io/#person",
-      "name": "YunMo",
-      "alternateName": "云墨",
-      "url": "https://github.com/YUNMO-universe",
-      "sameAs": [
-        "https://github.com/YUNMO-universe"
-      ]
-    }
-  ]
-}
-</script>
-<meta name="author" content="YunMo">
-<meta name="application-name" content="云墨宇宙">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="云墨宇宙">
-<meta name="twitter:image:alt" content="云墨宇宙">
-<link rel="me" href="https://github.com/YUNMO-universe">
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="云墨宇宙" type="application/atom+xml">
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
-      <i class="fa fa-search fa-fw fa-lg"></i>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">云墨宇宙</p>
-      <i class="logo-line"></i>
+<body class="page-tag">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="云墨 首页">
+      <img class="brand__mark" src="/images/mark.png" alt="" width="34" height="34">
+      <span class="brand__name">云墨</span>
     </a>
-      <p class="site-subtitle" itemprop="description">记录技术、学习与思考</p>
-  </div>
 
-  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
-      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
-  </div>
-</div>
+    <nav class="site-nav" aria-label="主导航">
+      
+      <a href="/">文章</a>
+      
+      <a href="/archives/">归档</a>
+      
+      <a href="/about/">关于</a>
+      
+    </nav>
 
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-layer-group fa-fw"></i>分类</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  
-  <template id="search-popup-template"><div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="搜索..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
+    <div class="site-tools">
+      <button class="icon-button" type="button" data-search-open aria-label="搜索文章">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.6 15.6 4.3 4.3"/></svg>
+      </button>
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换颜色模式">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.1M12 19.4v2.1M2.5 12h2.1M19.4 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.6A8.7 8.7 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" data-menu-open aria-label="打开菜单" aria-controls="site-menu">菜单</button>
     </div>
-  </div></template>
-
+  </div>
 </header>
-        
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-overview-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="YunMo"
-      src="/images/avatar.png">
-  <p class="site-author-name" itemprop="name">YunMo</p>
-  <div class="site-description" itemprop="description">云墨的个人博客，记录技术实践、学习笔记、项目思考与生活随笔。</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">1</span>
-          <span class="site-state-item-name">文章</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">1</span>
-        <span class="site-state-item-name">分类</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">2</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://github.com/YUNMO-universe" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;YUNMO-universe" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
-
-        </div>
-      </div>
-        <div class="back-to-top animated" role="button" aria-label="返回顶部">
-          <i class="fa fa-arrow-up"></i>
-          <span>0%</span>
-        </div>
-    </div>
-
-    
-  </aside>
-
-
-    </div>
-
-    <div class="main-inner tag posts-collapse">
-
 
   
-  
-  
-  <div class="post-block">
-    <div class="post-content">
-      <div class="collection-title">
-        <h1 class="collection-header">博客
-          <small>标签</small>
-        </h1>
-      </div>
-
-      
-    <div class="collection-year">
-      <span class="collection-header">2026</span>
-    </div>
-
-  <article itemscope itemtype="http://schema.org/Article">
-    <header class="post-header">
-      <div class="post-meta-container">
-        <time itemprop="dateCreated"
-              datetime="2026-12-15T18:00:00+08:00"
-              content="2026-12-15">
-          12-15
-        </time>
-      </div>
-
-      <div class="post-title">
-          <a class="post-title-link" href="/2026/12/15/hello-yunmo/" itemprop="url">
-            <span itemprop="name">你好，云墨宇宙</span>
-          </a>
-      </div>
-
-      
+<main id="main" class="listing-main">
+  <div class="container">
+    <header class="page-head">
+      <p class="page-label">标签</p>
+      <h1 class="page-title">博客</h1>
     </header>
-  </article>
+    <div class="post-list">
+      
+<article class="post-row">
+  <time class="post-row__date" datetime="2026-12-15T10:00:00.000Z">2026.12.15</time>
+  <div class="post-row__body">
+    <h3 class="post-row__title"><a href="/2026/12/15/hello-yunmo/">你好，云墨</a></h3>
+    <p class="post-row__meta">1 分钟阅读 · 随笔</p>
+  </div>
+</article>
 
     </div>
   </div>
-  
-  
-  
+</main>
 
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2025 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">YunMo</span>
-  </div>
-  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
-  </div>
-
+  <footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <img src="/images/mark.png" alt="" width="30" height="30">
+      <span>云墨</span>
     </div>
-  </footer>
-
-  
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
+    <p class="site-footer__note">在代码与思考之间，记录真实发生的事。</p>
+    <nav class="site-footer__links" aria-label="页脚导航">
+      <a target="_blank" rel="noopener" href="https://github.com/YUNMO-universe">GitHub</a>
+      <a href="/atom.xml">RSS</a>
+      <a href="#main">回到顶部</a>
+    </nav>
   </div>
-  <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+  <div class="container site-footer__bottom">
+    <span>© 2025–2026 云墨</span>
+    <span>用 Hexo 构建，写作与设计都在持续生长。</span>
+  </div>
+</footer>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
+  <dialog class="overlay overlay--search" id="site-search" aria-labelledby="search-title" data-search-index="/search.json">
+  <div class="overlay__inner">
+    <div class="overlay__top">
+      <p class="overlay__label" id="search-title">搜索文章</p>
+      <button class="overlay__close" type="button" data-search-close aria-label="关闭搜索">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <label class="visually-hidden" for="search-input">搜索文章</label>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.6 15.6 4.3 4.3"/></svg>
+      <input id="search-input" type="search" placeholder="输入关键词" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <p class="search-status" data-search-status aria-live="polite"></p>
+    <div class="search-results" data-search-results></div>
+    <p class="search-hint">按 Esc 关闭</p>
+  </div>
+</dialog>
 
+  <dialog class="overlay overlay--menu" id="site-menu" aria-labelledby="site-menu-title">
+  <div class="overlay__inner">
+    <div class="overlay__top">
+      <p class="overlay__label" id="site-menu-title">菜单</p>
+      <button class="overlay__close" type="button" data-menu-close aria-label="关闭菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <nav class="menu-list" aria-label="移动端导航">
+      
+      <a href="/">文章</a>
+      
+      <a href="/archives/">归档</a>
+      
+      <a href="/about/">关于</a>
+      
+    </nav>
+    <div class="overlay__footer">
+      <button class="overlay__text-button" type="button" data-search-open>搜索文章</button>
+      <span class="overlay__dot" aria-hidden="true"></span>
+      <a target="_blank" rel="noopener" href="https://github.com/YUNMO-universe">GitHub</a>
+      <span class="overlay__dot" aria-hidden="true"></span>
+      <a href="/atom.xml">RSS</a>
+    </div>
+  </div>
+</dialog>
+
+  <script src="/js/main.js" defer></script>
 </body>
 </html>
