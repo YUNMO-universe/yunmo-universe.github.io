@@ -1,0 +1,22 @@
+<dialog class="overlay overlay--menu" id="site-menu" aria-labelledby="site-menu-title">
+  <div class="overlay__inner">
+    <div class="overlay__top">
+      <p class="overlay__label" id="site-menu-title">菜单</p>
+      <button class="overlay__close" type="button" data-menu-close aria-label="关闭菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <nav class="menu-list" aria-label="移动端导航">
+      {% for item in theme.menu %}
+      <a href="{{ url_for(item.url) }}"{% if is_current(item.url) %} aria-current="page"{% endif %}>{{ item.name }}</a>
+      {% endfor %}
+    </nav>
+    <div class="overlay__footer">
+      <button class="overlay__text-button" type="button" data-search-open>搜索文章</button>
+      <span class="overlay__dot" aria-hidden="true"></span>
+      <a href="{{ theme.github }}">GitHub</a>
+      <span class="overlay__dot" aria-hidden="true"></span>
+      <a href="{{ url_for(theme.rss) }}">RSS</a>
+    </div>
+  </div>
+</dialog>

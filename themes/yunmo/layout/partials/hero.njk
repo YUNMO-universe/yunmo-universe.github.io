@@ -1,0 +1,23 @@
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__atmosphere" aria-hidden="true">
+    <span class="hero__moon"></span>
+    <span class="hero__cloud hero__cloud--a"></span>
+    <span class="hero__cloud hero__cloud--b"></span>
+    <span class="hero__cloud hero__cloud--c"></span>
+  </div>
+  <div class="hero__vignette" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <div class="hero__top">
+      <p class="hero__tagline">{{ theme.hero.tagline | replace('，', '，<br>') | safe }}</p>
+    </div>
+    <div class="hero__bottom">
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__char">云</span><span class="hero__char">墨</span>
+      </h1>
+      <div class="hero__signature">
+        <span>{{ theme.hero.signature }}</span>
+        <a class="hero__scroll" href="#writing">往下读</a>
+      </div>
+    </div>
+  </div>
+</section>

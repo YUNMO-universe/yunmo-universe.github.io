@@ -1,8 +1,0 @@
-zh-CN:
-  state:
-    posts: 文章
-  counter:
-    archive_posts:
-      zero: 暂无文章。
-      one: 目前共计 1 篇文章。
-      other: "目前共计 %d 篇文章。"

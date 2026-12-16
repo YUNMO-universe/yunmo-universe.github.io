@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ config.language }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var stored = localStorage.getItem('yunmo-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  {% include 'partials/head.njk' %}
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">跳到正文</a>
+  {% include 'partials/header.njk' %}
+  {% block content %}{% endblock %}
+  {% block footer %}{% include 'partials/footer.njk' %}{% endblock %}
+  {% include 'partials/search-dialog.njk' %}
+  {% include 'partials/menu-dialog.njk' %}
+  <script src="{{ url_for('js/main.js') }}" defer></script>
+</body>
+</html>

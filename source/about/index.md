@@ -6,19 +6,17 @@ description: 关于云墨，以及这个博客。
 comments: false
 ---
 
-你好，我是**云墨（YunMo）**。
+你好，我是**云墨**（YunMo）。一个写代码、做工具，也喜欢把复杂的事情写清楚的人。
 
-这里是我的个人博客。我关注编程、AI 与学习方式，也喜欢把折腾过程中的经验和踩坑记录下来。
+这里是我的个人博客。我关注编程、AI 与学习方式，也会记录做项目时的判断、方法和踩过的坑。
 
-## 我在做什么
+## 最近在做
 
-- 写代码，也写一点文字
-- 探索 AI 与学习工具的可能性
-- 记录那些值得被复用的实践
+- [KnoStack](https://github.com/YUNMO-universe/knostack-android)：本地优先的 AI 学习工作台。
+- [LearnHarness](https://github.com/YUNMO-universe/learnharness-mobile)：围绕 LearnHarness 教学方法构建的 Android 客户端。
 
-## 联系我
+## 这个博客
 
-- GitHub：[YUNMO-universe](https://github.com/YUNMO-universe)
-- RSS：[订阅博客更新](/atom.xml)
+这个博客使用 [Hexo](https://hexo.io/) 构建，主题是为云墨单独写的。这里会慢慢积累技术实践、学习笔记和一些生活观察。
 
-这个博客使用 [Hexo](https://hexo.io/) 与 [NexT](https://theme-next.js.org/) 构建，源码可以在 [GitHub](https://github.com/YUNMO-universe/yunmo-universe.github.io/tree/source) 找到。
+如果你也在折腾类似的事情，欢迎在 [GitHub](https://github.com/YUNMO-universe) 找到我，或者通过 [RSS](/atom.xml) 订阅更新。

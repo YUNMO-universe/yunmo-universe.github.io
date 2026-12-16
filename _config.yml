@@ -3,10 +3,10 @@
 ## Source: https://github.com/hexojs/hexo
 
 # Site
-title: 云墨宇宙
-subtitle: 记录技术、学习与思考
+title: 云墨
+subtitle: 在代码与思考之间
 description: 云墨的个人博客，记录技术实践、学习笔记、项目思考与生活随笔。
-author: YunMo
+author: 云墨
 language: zh-CN
 timezone: Asia/Shanghai
 
@@ -29,7 +29,6 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
-  - 404.html
   - manifest.json
 
 # Writing
@@ -47,15 +46,22 @@ relative_link: false
 future: true
 syntax_highlighter: highlight.js
 highlight:
-  line_number: true
+  line_number: false
   auto_detect: false
   tab_replace: ''
-  wrap: true
-  hljs: false
+  wrap: false
+  hljs: true
 prismjs:
   preprocess: true
   line_number: true
   tab_replace: ''
+
+# Archive pages
+archive_generator:
+  per_page: 100
+  yearly: true
+  monthly: false
+  daily: false
 
 # Home page setting
 index_generator:
@@ -93,7 +99,7 @@ marked:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: next
+theme: yunmo
 
 # Feed
 feed:
@@ -116,10 +122,10 @@ sitemap:
 
 # Local search
 search:
-  path: search.xml
+  path: search.json
   field: post
   content: true
-  format: html
+  format: striptags
 
 # Hexo word counter
 symbols_count_time:

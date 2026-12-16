@@ -1,8 +1,8 @@
 {
-  "name": "yunmo-universe-blog",
+  "name": "yunmo-blog",
   "version": "1.0.0",
   "private": true,
-  "description": "云墨宇宙的个人博客，使用 Hexo 与 NexT 构建。",
+  "description": "云墨的个人博客，使用 Hexo 与定制主题构建。",
   "scripts": {
     "clean": "hexo clean",
     "build": "hexo generate",
@@ -13,7 +13,9 @@
     "node": ">=20.19.0"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-free": "7.3.1",
+    "@fontsource-variable/noto-serif-sc": "5.3.2",
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
     "@resvg/resvg-js": "2.6.2",
     "hexo": "8.1.2",
     "hexo-generator-archive": "2.0.0",
@@ -24,8 +26,6 @@
     "hexo-generator-sitemap": "3.0.1",
     "hexo-generator-tag": "2.0.0",
     "hexo-renderer-marked": "7.0.1",
-    "hexo-renderer-stylus": "3.0.1",
-    "hexo-theme-next": "8.29.1",
     "hexo-word-counter": "0.3.0-rc.1"
   },
   "hexo": {

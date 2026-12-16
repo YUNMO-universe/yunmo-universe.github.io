@@ -1,0 +1,9 @@
+{% macro row(post) %}
+<article class="post-row">
+  <time class="post-row__date" datetime="{{ post.date.toISOString() }}">{{ date(post.date, 'YYYY.MM.DD') }}</time>
+  <div class="post-row__body">
+    <h3 class="post-row__title"><a href="{{ url_for(post.path) }}">{{ post.title }}</a></h3>
+    <p class="post-row__meta">{{ reading_time(post) }} 分钟阅读{% if post.categories.length %} · {{ post.categories.first().name }}{% endif %}</p>
+  </div>
+</article>
+{% endmacro %}

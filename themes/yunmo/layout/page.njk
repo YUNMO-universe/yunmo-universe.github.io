@@ -1,0 +1,14 @@
+{% extends '_layout.njk' %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+{% block body_class %}page-page{% endblock %}
+{% block content %}
+<main id="main" class="page-main">
+  <article class="page-content container">
+    <header class="page-head">
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="page-dek">{{ page.description }}</p>{% endif %}
+    </header>
+    <div class="post-content page-prose">{{ page.content }}</div>
+  </article>
+</main>
+{% endblock %}

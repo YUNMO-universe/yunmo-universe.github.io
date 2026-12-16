@@ -18,6 +18,7 @@ function renderSvg(filename, width) {
 
 hexo.extend.generator.register('brand_assets', () => [
   { path: 'images/avatar.png', data: renderSvg('avatar.svg', 512) },
+  { path: 'images/mark.png', data: renderSvg('avatar.svg', 128) },
   { path: 'images/icon-192.png', data: renderSvg('avatar.svg', 192) },
   { path: 'images/icon-512.png', data: renderSvg('avatar.svg', 512) },
   { path: 'images/apple-touch-icon.png', data: renderSvg('avatar.svg', 180) },

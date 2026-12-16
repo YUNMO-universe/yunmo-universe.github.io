@@ -1,0 +1,27 @@
+{% extends '_layout.njk' %}
+{% import 'partials/post-macros.njk' as postMacros with context %}
+{% block title %}归档 — {{ config.title }}{% endblock %}
+{% block body_class %}page-archive{% endblock %}
+{% block content %}
+<main id="main" class="listing-main">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-title">归档</h1>
+      <p class="page-dek">{{ site.posts.length }} 篇文章，按时间排列。</p>
+    </header>
+    {% for group in group_by_year(page.posts) %}
+    <section class="archive-year" aria-labelledby="year-{{ group.year }}">
+      <h2 class="archive-year__title" id="year-{{ group.year }}">{{ group.year }}</h2>
+      <div class="archive-year__posts">
+        {% for post in group.posts %}{{ postMacros.row(post) }}{% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    {% if page.total > 1 %}
+    <nav class="pagination" aria-label="分页">
+      {{ paginator({ prev_text: '上一页', next_text: '下一页' }) }}
+    </nav>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

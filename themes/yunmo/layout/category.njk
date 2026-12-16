@@ -1,0 +1,17 @@
+{% extends '_layout.njk' %}
+{% import 'partials/post-macros.njk' as postMacros with context %}
+{% block title %}{{ page.category }} — {{ config.title }}{% endblock %}
+{% block body_class %}page-category{% endblock %}
+{% block content %}
+<main id="main" class="listing-main">
+  <div class="container">
+    <header class="page-head">
+      <p class="page-label">分类</p>
+      <h1 class="page-title">{{ page.category }}</h1>
+    </header>
+    <div class="post-list">
+      {% for post in page.posts.toArray() %}{{ postMacros.row(post) }}{% endfor %}
+    </div>
+  </div>
+</main>
+{% endblock %}

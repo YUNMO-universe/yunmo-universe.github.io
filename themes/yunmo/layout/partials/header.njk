@@ -1,0 +1,26 @@
+{% set overlay = is_home() and (not page.current or page.current == 1) %}
+<header class="site-header{% if overlay %} site-header--over{% endif %}" data-site-header>
+  <div class="site-header__inner">
+    <a class="brand" href="{{ url_for('/') }}" aria-label="{{ config.title }} 首页">
+      <img class="brand__mark" src="{{ url_for('images/mark.png') }}" alt="" width="34" height="34">
+      <span class="brand__name">{{ config.title }}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      {% for item in theme.menu %}
+      <a href="{{ url_for(item.url) }}"{% if is_current(item.url) %} aria-current="page"{% endif %}>{{ item.name }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="site-tools">
+      <button class="icon-button" type="button" data-search-open aria-label="搜索文章">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.6 15.6 4.3 4.3"/></svg>
+      </button>
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换颜色模式">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.1M12 19.4v2.1M2.5 12h2.1M19.4 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.6A8.7 8.7 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" data-menu-open aria-label="打开菜单" aria-controls="site-menu">菜单</button>
+    </div>
+  </div>
+</header>

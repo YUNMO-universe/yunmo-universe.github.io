@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <img src="{{ url_for('images/mark.png') }}" alt="" width="30" height="30">
+      <span>{{ config.title }}</span>
+    </div>
+    <p class="site-footer__note">{{ theme.hero.tagline }}</p>
+    <nav class="site-footer__links" aria-label="页脚导航">
+      <a href="{{ theme.github }}">GitHub</a>
+      <a href="{{ url_for(theme.rss) }}">RSS</a>
+      <a href="#main">回到顶部</a>
+    </nav>
+  </div>
+  <div class="container site-footer__bottom">
+    <span>© {{ theme.since }}–{{ current_year() }} {{ config.author }}</span>
+    <span>用 Hexo 构建，写作与设计都在持续生长。</span>
+  </div>
+</footer>

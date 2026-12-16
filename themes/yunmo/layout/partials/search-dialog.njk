@@ -1,0 +1,18 @@
+<dialog class="overlay overlay--search" id="site-search" aria-labelledby="search-title" data-search-index="{{ url_for('search.json') }}">
+  <div class="overlay__inner">
+    <div class="overlay__top">
+      <p class="overlay__label" id="search-title">搜索文章</p>
+      <button class="overlay__close" type="button" data-search-close aria-label="关闭搜索">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <label class="visually-hidden" for="search-input">搜索文章</label>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.6 15.6 4.3 4.3"/></svg>
+      <input id="search-input" type="search" placeholder="输入关键词" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <p class="search-status" data-search-status aria-live="polite"></p>
+    <div class="search-results" data-search-results></div>
+    <p class="search-hint">按 Esc 关闭</p>
+  </div>
+</dialog>

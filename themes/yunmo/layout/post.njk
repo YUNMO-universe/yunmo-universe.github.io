@@ -1,0 +1,63 @@
+{% extends '_layout.njk' %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+{% block body_class %}page-post{% endblock %}
+{% block content %}
+{% set tocHtml = toc(page.content, { list_number: false, max_depth: 3 }) %}
+<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+<main id="main">
+  <article class="article container">
+    <div class="article__layout{% if tocHtml %} has-toc{% endif %}">
+      <header class="article__header">
+        <p class="article__meta">
+          <time datetime="{{ page.date.toISOString() }}">{{ date(page.date, 'YYYY.MM.DD') }}</time>
+          <span>{{ reading_time(page) }} 分钟阅读</span>
+          {% if page.categories.length %}<a href="{{ url_for(page.categories.first().path) }}">{{ page.categories.first().name }}</a>{% endif %}
+        </p>
+        <h1 class="article__title" itemprop="headline">{{ page.title }}</h1>
+        {% if page.description %}<p class="article__dek">{{ page.description }}</p>{% endif %}
+      </header>
+
+      {% if tocHtml %}
+      <aside class="article__toc" aria-label="文章目录">
+        <p class="article__toc-label">目录</p>
+        {{ tocHtml | safe }}
+      </aside>
+      {% endif %}
+
+      <div class="article__body">
+        {% if tocHtml %}
+        <details class="toc-mobile">
+          <summary>目录</summary>
+          {{ tocHtml | safe }}
+        </details>
+        {% endif %}
+        <div class="post-content" itemprop="articleBody">{{ page.content }}</div>
+      </div>
+
+      <footer class="article__footer">
+        {% if page.tags.length %}
+        <div class="article__tags" aria-label="文章标签">
+          {% for tag in page.tags.toArray() %}<a href="{{ url_for(tag.path) }}">#{{ tag.name }}</a>{% endfor %}
+        </div>
+        {% endif %}
+        {% if page.prev or page.next %}
+        <nav class="post-nav" aria-label="文章导航">
+          {% if page.prev %}
+          <a class="post-nav__link post-nav__prev" href="{{ url_for(page.prev.path) }}">
+            <span>上一篇</span>
+            <strong>{{ page.prev.title }}</strong>
+          </a>
+          {% endif %}
+          {% if page.next %}
+          <a class="post-nav__link post-nav__next" href="{{ url_for(page.next.path) }}">
+            <span>下一篇</span>
+            <strong>{{ page.next.title }}</strong>
+          </a>
+          {% endif %}
+        </nav>
+        {% endif %}
+      </footer>
+    </div>
+  </article>
+</main>
+{% endblock %}
