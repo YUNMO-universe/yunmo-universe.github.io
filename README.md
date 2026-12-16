@@ -1,10 +1,11 @@
-# 云墨宇宙
+# 云墨
 
-![云墨宇宙](https://yunmo-universe.github.io/images/og-cover.png)
+![云墨](https://yunmo-universe.github.io/images/og-cover.png)
 
-这是云墨个人博客的线上构建产物。
+云墨的个人博客：记录技术实践、学习笔记、项目思考与生活随笔。
 
-- 博客地址：[yunmo-universe.github.io](https://yunmo-universe.github.io)
-- 源码与写作指南：[source 分支](https://github.com/YUNMO-universe/yunmo-universe.github.io/tree/source)
+- 站点：[yunmo-universe.github.io](https://yunmo-universe.github.io)
+- 源码、设计与写作说明：[source 分支](https://github.com/YUNMO-universe/yunmo-universe.github.io/tree/source)
+- 主题：为云墨定制的 Hexo 主题「墨光」，采用 [Anthropic frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design) 的设计方法
 
-本站由 [Hexo](https://hexo.io/) 与 [NexT](https://theme-next.js.org/) 构建，GitHub Actions 会从 `source` 分支自动构建并更新 `main` 分支。请不要直接手动编辑本分支中的生成文件。
+本站由 GitHub Actions 从 `source` 分支构建并更新 `main` 分支。请不要直接手动编辑本分支中的生成文件。
