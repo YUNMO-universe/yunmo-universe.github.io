@@ -9,8 +9,8 @@
       var root = document.documentElement;
       root.classList.add('js');
       try {
-        var stored = localStorage.getItem('yunmo-theme');
-        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var stored = localStorage.getItem('yunmo-theme-v2');
+        var theme = stored === 'dark' ? 'dark' : 'light';
         root.dataset.theme = theme;
       } catch (error) {
         root.dataset.theme = 'light';
@@ -38,19 +38,17 @@
 
 <link rel="canonical" href="https://yunmo-universe.github.io/tags/%E5%BC%80%E5%A7%8B/">
 
-<meta name="theme-color" content="#f3f5f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070b09" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5fbf9">
 <meta name="application-name" content="云墨">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="alternate" type="application/atom+xml" title="云墨" href="/atom.xml">
-<link rel="preload" href="/fonts/files/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/files/noto-serif-sc-111-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/files/noto-serif-sc-116-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/noto-serif-sc.css">
-<link rel="stylesheet" href="/fonts/instrument.css">
+<link rel="preload" href="/fonts/files/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/files/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/files/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/main.css">
 <meta name="generator" content="Hexo 8.1.2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yunmo-universe.github.io/#website","url":"https://yunmo-universe.github.io/","name":"云墨","description":"云墨的个人博客，记录技术实践、学习笔记、项目思考与生活随笔。","inLanguage":"zh-CN","author":{"@id":"https://yunmo-universe.github.io/#person"}},{"@type":"Person","@id":"https://yunmo-universe.github.io/#person","name":"云墨","alternateName":"YunMo","url":"https://github.com/YUNMO-universe","sameAs":["https://github.com/YUNMO-universe"]}]}</script>
@@ -95,7 +93,7 @@
 <main id="main" class="listing-main">
   <div class="container">
     <header class="page-head">
-      <p class="page-label">标签</p>
+      <p class="page-label">Tag</p>
       <h1 class="page-title">开始</h1>
     </header>
     <div class="post-list">
@@ -118,7 +116,7 @@
       <img src="/images/mark.png" alt="" width="30" height="30">
       <span>云墨</span>
     </div>
-    <p class="site-footer__note">在代码与思考之间，记录真实发生的事。</p>
+    <p class="site-footer__note">代码、系统与思考的实验笔记。</p>
     <nav class="site-footer__links" aria-label="页脚导航">
       <a target="_blank" rel="noopener" href="https://github.com/YUNMO-universe">GitHub</a>
       <a href="/atom.xml">RSS</a>
@@ -127,14 +125,14 @@
   </div>
   <div class="container site-footer__bottom">
     <span>© 2025–2026 云墨</span>
-    <span>用 Hexo 构建，写作与设计都在持续生长。</span>
+    <span>用 Hexo 构建 · 持续迭代</span>
   </div>
 </footer>
 
   <dialog class="overlay overlay--search" id="site-search" aria-labelledby="search-title" data-search-index="/search.json">
   <div class="overlay__inner">
     <div class="overlay__top">
-      <p class="overlay__label" id="search-title">搜索文章</p>
+      <p class="overlay__label" id="search-title">Search</p>
       <button class="overlay__close" type="button" data-search-close aria-label="关闭搜索">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
       </button>
@@ -153,7 +151,7 @@
   <dialog class="overlay overlay--menu" id="site-menu" aria-labelledby="site-menu-title">
   <div class="overlay__inner">
     <div class="overlay__top">
-      <p class="overlay__label" id="site-menu-title">菜单</p>
+      <p class="overlay__label" id="site-menu-title">Menu</p>
       <button class="overlay__close" type="button" data-menu-close aria-label="关闭菜单">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
       </button>

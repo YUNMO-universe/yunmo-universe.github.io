@@ -3,7 +3,6 @@
 
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   /* Theme --------------------------------------------------------------- */
 
@@ -11,7 +10,7 @@
 
   function readStoredTheme() {
     try {
-      return localStorage.getItem('yunmo-theme');
+      return localStorage.getItem('yunmo-theme-v2');
     } catch (error) {
       return null;
     }
@@ -19,7 +18,7 @@
 
   function writeStoredTheme(theme) {
     try {
-      localStorage.setItem('yunmo-theme', theme);
+      localStorage.setItem('yunmo-theme-v2', theme);
     } catch (error) {
       /* storage unavailable; the current page still switches theme */
     }
@@ -31,12 +30,15 @@
       button.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
       button.setAttribute('title', dark ? '切换到浅色模式' : '切换到深色模式');
     });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#05100e' : '#f5fbf9');
   }
 
   function applyTheme(theme, persist) {
     root.dataset.theme = theme;
     if (persist) writeStoredTheme(theme);
     syncThemeButtons();
+    window.dispatchEvent(new CustomEvent('yunmo-theme-change', { detail: { theme } }));
   }
 
   function toggleTheme() {
@@ -52,10 +54,6 @@
 
   themeButtons.forEach(button => button.addEventListener('click', toggleTheme));
   syncThemeButtons();
-
-  systemDark.addEventListener('change', event => {
-    if (!readStoredTheme()) applyTheme(event.matches ? 'dark' : 'light', false);
-  });
 
   /* Header state -------------------------------------------------------- */
 
@@ -422,49 +420,152 @@
     });
   });
 
-  /* Hero atmosphere pointer parallax ------------------------------------ */
+  /* Hero signal field -------------------------------------------------- */
 
-  const hero = document.querySelector('.hero');
+  const heroField = document.querySelector('[data-hero-field]');
+  const heroSection = document.querySelector('.hero');
 
-  if (hero && !reduceMotion.matches) {
-    let pointerTicking = false;
-    let pointerX = 0;
-    let pointerY = 0;
+  if (heroField && heroSection) {
+    const context = heroField.getContext('2d');
 
-    const updateParallax = () => {
-      hero.style.setProperty('--mx', pointerX.toFixed(3));
-      hero.style.setProperty('--my', pointerY.toFixed(3));
-      pointerTicking = false;
-    };
+    if (context) {
+      const lightPalette = { a: [11, 148, 148], b: [37, 99, 235] };
+      const darkPalette = { a: [56, 211, 196], b: [122, 167, 255] };
+      const pointer = { active: false, x: -9999, y: -9999 };
+      const startTime = performance.now();
+      let width = 0;
+      let height = 0;
+      let rafId = 0;
+      let lastFrame = 0;
+      let fieldVisible = true;
 
-    hero.addEventListener('pointermove', event => {
-      const rect = hero.getBoundingClientRect();
-      pointerX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
-      pointerY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
-      if (!pointerTicking) {
-        pointerTicking = true;
-        requestAnimationFrame(updateParallax);
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+      const smoothstep = (edge0, edge1, value) => {
+        const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+      const mixChannel = (a, b, t) => Math.round(a + (b - a) * t);
+
+      const resizeField = () => {
+        const rect = heroField.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        heroField.width = Math.max(1, Math.round(width * dpr));
+        heroField.height = Math.max(1, Math.round(height * dpr));
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const drawField = elapsed => {
+        if (!width || !height) return;
+
+        const dark = root.dataset.theme === 'dark';
+        const palette = dark ? darkPalette : lightPalette;
+        const gap = width < 720 ? 24 : 30;
+        const fadeStart = width < 720 ? 0.1 : 0.44;
+        const fadeEnd = width < 720 ? 0.94 : 0.8;
+        const radius = gap * 7;
+        const time = elapsed / 1000;
+
+        context.clearRect(0, 0, width, height);
+
+        for (let y = gap / 2; y < height + gap; y += gap) {
+          for (let x = gap / 2; x < width + gap; x += gap) {
+            const fade = smoothstep(fadeStart, fadeEnd, x / width);
+            if (fade <= 0.015) continue;
+
+            const waveA = Math.sin(x * 0.018 + y * 0.014 + time * 1.05) * 0.5 + 0.5;
+            const waveB = Math.sin(y * 0.033 - x * 0.008 - time * 0.78) * 0.5 + 0.5;
+            let energy = 0;
+
+            if (pointer.active) {
+              const dx = (x - pointer.x) / radius;
+              const dy = (y - pointer.y) / radius;
+              energy = Math.exp(-(dx * dx + dy * dy) * 2.1);
+            }
+
+            const level = clamp(waveA * 0.56 + waveB * 0.44, 0, 1);
+            const value = clamp(level * 0.72 + energy * 0.72, 0, 1);
+            const dotRadius = (0.65 + 1.85 * value) * (0.7 + fade * 0.45);
+            const alpha = (0.11 + 0.34 * value + energy * 0.24) * fade;
+            const color = [
+              mixChannel(palette.a[0], palette.b[0], level),
+              mixChannel(palette.a[1], palette.b[1], level),
+              mixChannel(palette.a[2], palette.b[2], level)
+            ];
+
+            context.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha.toFixed(3)})`;
+            context.beginPath();
+            context.arc(x, y, dotRadius, 0, Math.PI * 2);
+            context.fill();
+          }
+        }
+      };
+
+      const frame = now => {
+        rafId = 0;
+        if (!fieldVisible || document.hidden || reduceMotion.matches) return;
+        if (now - lastFrame >= 32) {
+          lastFrame = now;
+          drawField(now - startTime);
+        }
+        rafId = requestAnimationFrame(frame);
+      };
+
+      const startField = () => {
+        if (rafId || !fieldVisible || document.hidden || reduceMotion.matches) return;
+        lastFrame = 0;
+        rafId = requestAnimationFrame(frame);
+      };
+
+      const stopField = () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      };
+
+      resizeField();
+      if (reduceMotion.matches) drawField(0);
+      else startField();
+
+      window.addEventListener('resize', () => {
+        resizeField();
+        if (reduceMotion.matches) drawField(0);
+        else startField();
+      }, { passive: true });
+
+      window.addEventListener('yunmo-theme-change', () => {
+        if (reduceMotion.matches) drawField(0);
+        else startField();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopField();
+        else startField();
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          fieldVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (fieldVisible) startField();
+          else stopField();
+        }, { threshold: 0.04 });
+        observer.observe(heroSection);
       }
-    }, { passive: true });
 
-    hero.addEventListener('pointerleave', () => {
-      pointerX = 0;
-      pointerY = 0;
-      if (!pointerTicking) {
-        pointerTicking = true;
-        requestAnimationFrame(updateParallax);
-      }
-    });
+      heroSection.addEventListener('pointermove', event => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        pointer.active = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height;
+        pointer.x = x;
+        pointer.y = y;
+        if (reduceMotion.matches) drawField(0);
+      }, { passive: true });
 
-    hero.addEventListener('pointerdown', event => {
-      if (event.target.closest('a, button')) return;
-      const rect = hero.getBoundingClientRect();
-      const ripple = document.createElement('span');
-      ripple.className = 'hero__ripple';
-      ripple.style.left = `${event.clientX - rect.left}px`;
-      ripple.style.top = `${event.clientY - rect.top}px`;
-      hero.appendChild(ripple);
-      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
-    }, { passive: true });
+      heroSection.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        if (reduceMotion.matches) drawField(0);
+      });
+    }
   }
 })();
