@@ -1,0 +1,63 @@
+<aside class="home-sidebar" aria-label="主页侧边栏">
+  <div class="home-sidebar__profile">
+    <p class="home-sidebar__name">{{ theme.sidebar.name }}</p>
+    <p class="home-sidebar__role">{{ theme.sidebar.role }}</p>
+  </div>
+  <p class="home-sidebar__bio">{{ theme.sidebar.bio }}</p>
+
+  <button class="home-sidebar__search" type="button" data-search-open aria-label="搜索文章">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.6 15.6 4.3 4.3"/></svg>
+    <span>搜索笔记</span>
+    <kbd>Ctrl K</kbd>
+  </button>
+
+  <nav class="home-sidebar__nav" aria-label="主页导航">
+    <p class="sidebar-label">Index</p>
+    {% for item in theme.menu %}
+    <a href="{{ url_for(item.url) }}"{% if is_current(item.url) %} aria-current="page"{% endif %}>
+      <span>{{ item.name }}</span>
+      <span class="sidebar-arrow" aria-hidden="true">↗</span>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <section class="home-sidebar__section" aria-labelledby="sidebar-recent-title">
+    <div class="sidebar-label-row">
+      <p class="sidebar-label" id="sidebar-recent-title">Recent notes</p>
+      <a class="sidebar-more" href="{{ url_for('/archives/') }}">All</a>
+    </div>
+    <ul class="sidebar-recent">
+      {% for post in site.posts.toArray().slice(0, 3) %}
+      <li>
+        <a href="{{ url_for(post.path) }}">
+          <time datetime="{{ post.date.toISOString() }}">{{ date(post.date, 'MM.DD') }}</time>
+          <span>{{ post.title }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if site.categories.length or site.tags.length %}
+  <section class="home-sidebar__section" aria-labelledby="sidebar-topics-title">
+    <p class="sidebar-label" id="sidebar-topics-title">Topics</p>
+    <div class="sidebar-topics">
+      {% for category in site.categories.toArray() %}
+      <a href="{{ url_for(category.path) }}">{{ category.name }}</a>
+      {% endfor %}
+      {% for tag in site.tags.toArray() %}
+      <a href="{{ url_for(tag.path) }}">#{{ tag.name }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="home-sidebar__footer">
+    <p class="sidebar-status"><span class="signal-dot" aria-hidden="true"></span> Signal online</p>
+    <div class="sidebar-social">
+      <a href="{{ theme.github }}">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="{{ url_for(theme.rss) }}">RSS</a>
+    </div>
+  </div>
+</aside>

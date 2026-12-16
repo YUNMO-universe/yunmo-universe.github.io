@@ -12,7 +12,7 @@
 
 这版主题名为 **Field Notes**，方向从安静、偏文学的墨色，转向明亮、清新的技术编辑风：月白与薄荷色纸面、石青主色、电蓝辅助色，大量细网格、点阵、等宽元信息与克制的渐变。
 
-首页不再以大字号「云墨」作为主体，而是以一句写作主张作为主标题；右侧是一块由 Canvas 绘制的 **signal field**，由点阵波动、网格和指针反馈组成。主题默认浅色，深色模式仍然保留。
+首页不再以大字号「云墨」作为主体，而是以一句写作主张作为主标题；右侧是一块由 Canvas 绘制的 **signal field**，由点阵波动、网格和指针反馈组成。主内容左侧增加了一条 sticky 的 Field Notes sidebar，用来放搜索、站点索引、最近文章、分类与标签和在线状态。主题默认浅色，深色模式仍然保留。
 
 字体使用 Space Grotesk、Instrument Sans 和 JetBrains Mono，中文使用系统中文字体；所有 Web 字体由构建脚本自托管，不依赖外部字体 CDN。原先的 Noto Serif SC / Instrument Serif 依赖已移除。
 
@@ -75,7 +75,7 @@ tags:
 
 - `_config.yml`：站点名称、作者、URL、搜索索引、Feed、Sitemap、代码高亮等
 - `_config.yunmo.yml`：导航菜单、首页文案、GitHub / RSS 链接
-- `themes/yunmo/layout/`：页面模板（首页、文章、归档、分类、标签、404、搜索与移动菜单）
+- `themes/yunmo/layout/`：页面模板（首页、侧边栏、文章、归档、分类、标签、404、搜索与移动菜单）
 - `themes/yunmo/source/css/main.css`：完整设计系统、响应式布局、动效与无障碍样式
 - `themes/yunmo/source/js/main.js`：主题切换、搜索、移动菜单、阅读进度、目录高亮、代码复制、首页 signal field
 - `scripts/`：品牌 SVG 栅格化、Web 字体生成、Hexo 模板 helper
@@ -86,6 +86,7 @@ tags:
 
 - 为云墨定制的完整 Hexo 主题，不再依赖 NexT
 - 首页 Field Notes hero：点阵 signal field、网格、指针交互和标题入场；所有动效均尊重 `prefers-reduced-motion`
+- 首页左侧 sticky sidebar：搜索、索引、最近文章、分类标签和在线状态；1100px 以下自动收起
 - 默认浅色，支持手动切换深色并记住选择
 - 全屏本地搜索（`search.json`）、RSS、Sitemap、robots.txt、自定义 404
 - 文章目录高亮、阅读进度、代码复制、图片懒加载

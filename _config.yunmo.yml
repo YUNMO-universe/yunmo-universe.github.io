@@ -29,3 +29,8 @@ home:
   statement: 写代码，做工具，<br>也把思考写下来。
   intro: 我是云墨，独立开发者与写作者。这里记录技术实践、学习笔记，以及偶尔的生活观察。
   about_label: 了解云墨
+
+sidebar:
+  name: YunMo
+  role: 独立开发者 / 写作者
+  bio: 记录代码、系统与思考。

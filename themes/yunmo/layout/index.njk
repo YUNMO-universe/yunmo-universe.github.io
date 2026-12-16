@@ -3,78 +3,87 @@
 {% block title %}{{ config.title }} — {{ config.subtitle }}{% endblock %}
 {% block body_class %}page-home{% endblock %}
 {% block content %}
+{% set posts = page.posts.toArray() %}
+{% set isFirstPage = not page.current or page.current == 1 %}
 <main id="main">
-  {% if not page.current or page.current == 1 %}
-  {% include 'partials/hero.njk' %}
+  {% if isFirstPage %}
+  <div class="home-shell">
+    {% include 'partials/sidebar.njk' %}
+    <div class="home-shell__main">
   {% endif %}
+      {% if isFirstPage %}
+      {% include 'partials/hero.njk' %}
+      {% endif %}
 
-  {% set posts = page.posts.toArray() %}
-  {% set isFirstPage = not page.current or page.current == 1 %}
-  <section class="home-writing" id="writing" aria-labelledby="writing-title">
-    <div class="container">
-      <header class="section-head">
-        <div>
-          <p class="section-kicker">Latest notes</p>
-          <h2 class="section-title" id="writing-title">写作</h2>
-        </div>
-        <a class="text-link" href="{{ url_for('/archives/') }}">全部文章</a>
-      </header>
-
-      {% if posts.length %}
-        {% if isFirstPage %}
-          {% set feature = posts[0] %}
-          {% set excerpt = feature.description or truncate(strip_html(feature.content), {length: 170}) %}
-          <article class="post-feature">
-            <div class="post-feature__meta">
-              <time datetime="{{ feature.date.toISOString() }}">{{ date(feature.date, 'YYYY.MM.DD') }}</time>
-              <span>{{ reading_time(feature) }} 分钟阅读</span>
+      <section class="home-writing" id="writing" aria-labelledby="writing-title">
+        <div class="container">
+          <header class="section-head">
+            <div>
+              <p class="section-kicker">Latest notes</p>
+              <h2 class="section-title" id="writing-title">写作</h2>
             </div>
-            <div class="post-feature__body">
-              <h3 class="post-feature__title"><a href="{{ url_for(feature.path) }}">{{ feature.title }}</a></h3>
-              <p class="post-feature__excerpt">{{ excerpt }}</p>
-              <div class="post-feature__footer">
-                <span class="post-feature__category">{{ feature.categories.first().name if feature.categories.length else '' }}</span>
-                <a class="text-link" href="{{ url_for(feature.path) }}">阅读文章</a>
+            <a class="text-link" href="{{ url_for('/archives/') }}">全部文章</a>
+          </header>
+
+          {% if posts.length %}
+            {% if isFirstPage %}
+              {% set feature = posts[0] %}
+              {% set excerpt = feature.description or truncate(strip_html(feature.content), {length: 170}) %}
+              <article class="post-feature">
+                <div class="post-feature__meta">
+                  <time datetime="{{ feature.date.toISOString() }}">{{ date(feature.date, 'YYYY.MM.DD') }}</time>
+                  <span>{{ reading_time(feature) }} 分钟阅读</span>
+                </div>
+                <div class="post-feature__body">
+                  <h3 class="post-feature__title"><a href="{{ url_for(feature.path) }}">{{ feature.title }}</a></h3>
+                  <p class="post-feature__excerpt">{{ excerpt }}</p>
+                  <div class="post-feature__footer">
+                    <span class="post-feature__category">{{ feature.categories.first().name if feature.categories.length else '' }}</span>
+                    <a class="text-link" href="{{ url_for(feature.path) }}">阅读文章</a>
+                  </div>
+                </div>
+              </article>
+
+              {% if posts.length > 1 %}
+              <div class="post-list">
+                {% for post in posts %}
+                  {% if not loop.first %}{{ postMacros.row(post) }}{% endif %}
+                {% endfor %}
               </div>
-            </div>
-          </article>
-
-          {% if posts.length > 1 %}
-          <div class="post-list">
-            {% for post in posts %}
-              {% if not loop.first %}{{ postMacros.row(post) }}{% endif %}
-            {% endfor %}
-          </div>
+              {% endif %}
+            {% else %}
+              <div class="post-list">
+                {% for post in posts %}{{ postMacros.row(post) }}{% endfor %}
+              </div>
+            {% endif %}
+          {% else %}
+            <p class="empty-state">还没有文章。</p>
           {% endif %}
-        {% else %}
-          <div class="post-list">
-            {% for post in posts %}{{ postMacros.row(post) }}{% endfor %}
+
+          {% if page.total > 1 %}
+          <nav class="pagination" aria-label="分页">
+            {{ paginator({ prev_text: '上一页', next_text: '下一页' }) }}
+          </nav>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="home-about" aria-labelledby="home-about-title">
+        <div class="container home-about__inner">
+          <div class="home-about__lead">
+            <p class="section-kicker">Profile</p>
+            <h2 class="visually-hidden" id="home-about-title">关于云墨</h2>
+            <p class="home-about__statement">{{ theme.home.statement | safe }}</p>
           </div>
-        {% endif %}
-      {% else %}
-        <p class="empty-state">还没有文章。</p>
-      {% endif %}
-
-      {% if page.total > 1 %}
-      <nav class="pagination" aria-label="分页">
-        {{ paginator({ prev_text: '上一页', next_text: '下一页' }) }}
-      </nav>
-      {% endif %}
+          <div class="home-about__body">
+            <p>{{ theme.home.intro }}</p>
+            <a class="text-link" href="{{ url_for('/about/') }}">{{ theme.home.about_label }}</a>
+          </div>
+        </div>
+      </section>
+  {% if isFirstPage %}
     </div>
-  </section>
-
-  <section class="home-about" aria-labelledby="home-about-title">
-    <div class="container home-about__inner">
-      <div class="home-about__lead">
-        <p class="section-kicker">Profile</p>
-        <h2 class="visually-hidden" id="home-about-title">关于云墨</h2>
-        <p class="home-about__statement">{{ theme.home.statement | safe }}</p>
-      </div>
-      <div class="home-about__body">
-        <p>{{ theme.home.intro }}</p>
-        <a class="text-link" href="{{ url_for('/about/') }}">{{ theme.home.about_label }}</a>
-      </div>
-    </div>
-  </section>
+  </div>
+  {% endif %}
 </main>
 {% endblock %}
