@@ -1,23 +1,30 @@
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__atmosphere" aria-hidden="true">
-    <span class="hero__moon"></span>
-    <span class="hero__cloud hero__cloud--a"></span>
-    <span class="hero__cloud hero__cloud--b"></span>
-    <span class="hero__cloud hero__cloud--c"></span>
-  </div>
-  <div class="hero__vignette" aria-hidden="true"></div>
-  <div class="container hero__content">
-    <div class="hero__top">
-      <p class="hero__tagline">{{ theme.hero.tagline | replace('，', '，<br>') | safe }}</p>
-    </div>
-    <div class="hero__bottom">
+  <div class="hero__mesh" aria-hidden="true"></div>
+  <canvas class="hero__field" data-hero-field aria-hidden="true"></canvas>
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <span>{{ theme.hero.eyebrow }}</span>
+      </p>
       <h1 class="hero__title" id="hero-title">
-        <span class="hero__char">云</span><span class="hero__char">墨</span>
+        <span class="hero__line"><span class="hero__line-inner">{{ theme.hero.headline.line1 }}</span></span>
+        <span class="hero__line"><span class="hero__line-inner hero__line-inner--accent">{{ theme.hero.headline.line2 }}</span></span>
       </h1>
-      <div class="hero__signature">
-        <span>{{ theme.hero.signature }}</span>
-        <a class="hero__scroll" href="#writing">往下读</a>
+      <p class="hero__lede">{{ theme.hero.lede }}</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#writing">{{ theme.hero.primary_cta }} <span aria-hidden="true">→</span></a>
+        <a class="button button--ghost" href="{{ url_for('/about/') }}">{{ theme.hero.secondary_cta }}</a>
       </div>
+      <p class="hero__now"><span class="mono-label">Now</span> {{ theme.hero.now }}</p>
     </div>
+    <div class="hero__readout" aria-hidden="true">
+      <p class="hero__readout-label"><span class="signal-dot"></span> Live field</p>
+      <p class="hero__readout-text">Notes / code / systems</p>
+    </div>
+  </div>
+  <div class="container hero__bottom">
+    <p class="hero__signature">{{ theme.hero.signature }}</p>
+    <a class="hero__scroll" href="#writing"><span>Scroll</span><span class="hero__scroll-line" aria-hidden="true"></span></a>
   </div>
 </section>

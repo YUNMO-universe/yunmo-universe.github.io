@@ -5,6 +5,7 @@
 <main id="main" class="page-main">
   <article class="page-content container">
     <header class="page-head">
+      {% if page.label %}<p class="page-label">{{ page.label }}</p>{% endif %}
       <h1 class="page-title">{{ page.title }}</h1>
       {% if page.description %}<p class="page-dek">{{ page.description }}</p>{% endif %}
     </header>

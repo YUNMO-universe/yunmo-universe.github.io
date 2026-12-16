@@ -9,38 +9,60 @@ function packageRoot(packageName) {
   return path.dirname(require.resolve(`${packageName}/package.json`));
 }
 
+const fontSpecs = [
+  {
+    package: '@fontsource-variable/space-grotesk',
+    family: 'Space Grotesk Variable',
+    style: 'normal',
+    weight: '300 700',
+    file: 'space-grotesk-latin-wght-normal.woff2'
+  },
+  {
+    package: '@fontsource-variable/jetbrains-mono',
+    family: 'JetBrains Mono Variable',
+    style: 'normal',
+    weight: '100 800',
+    file: 'jetbrains-mono-latin-wght-normal.woff2'
+  },
+  {
+    package: '@fontsource-variable/instrument-sans',
+    family: 'Instrument Sans Variable',
+    style: 'normal',
+    weight: '400 700',
+    file: 'instrument-sans-latin-wght-normal.woff2'
+  },
+  {
+    package: '@fontsource-variable/instrument-sans',
+    family: 'Instrument Sans Variable',
+    style: 'italic',
+    weight: '400 700',
+    file: 'instrument-sans-latin-wght-italic.woff2'
+  }
+];
+
 hexo.extend.generator.register('site_fonts', () => {
   const routes = [];
-  const serifRoot = packageRoot('@fontsource-variable/noto-serif-sc');
-  const serifFiles = path.join(serifRoot, 'files');
+  const blocks = [];
+
+  for (const spec of fontSpecs) {
+    const root = packageRoot(spec.package);
+    routes.push({
+      path: `fonts/files/${spec.file}`,
+      data: fs.readFileSync(path.join(root, 'files', spec.file))
+    });
+    blocks.push(`@font-face {
+  font-family: "${spec.family}";
+  font-style: ${spec.style};
+  font-weight: ${spec.weight};
+  font-display: swap;
+  src: url("./files/${spec.file}") format("woff2");
+}`);
+  }
 
   routes.push({
-    path: 'fonts/noto-serif-sc.css',
-    data: fs.readFileSync(path.join(serifRoot, 'index.css'))
+    path: 'fonts/fonts.css',
+    data: Buffer.from(`${blocks.join('\n\n')}\n`)
   });
-
-  for (const file of fs.readdirSync(serifFiles)) {
-    routes.push({
-      path: `fonts/files/${file}`,
-      data: fs.readFileSync(path.join(serifFiles, file))
-    });
-  }
-
-  const serifDisplay = packageRoot('@fontsource/instrument-serif');
-  for (const file of ['instrument-serif-latin-400-normal.woff2', 'instrument-serif-latin-400-italic.woff2']) {
-    routes.push({
-      path: `fonts/files/${file}`,
-      data: fs.readFileSync(path.join(serifDisplay, 'files', file))
-    });
-  }
-
-  const sansRoot = packageRoot('@fontsource-variable/instrument-sans');
-  for (const file of ['instrument-sans-latin-wght-normal.woff2', 'instrument-sans-latin-wght-italic.woff2']) {
-    routes.push({
-      path: `fonts/files/${file}`,
-      data: fs.readFileSync(path.join(sansRoot, 'files', file))
-    });
-  }
 
   return routes;
 });

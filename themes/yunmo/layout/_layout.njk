@@ -9,8 +9,8 @@
       var root = document.documentElement;
       root.classList.add('js');
       try {
-        var stored = localStorage.getItem('yunmo-theme');
-        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var stored = localStorage.getItem('yunmo-theme-v2');
+        var theme = stored === 'dark' ? 'dark' : 'light';
         root.dataset.theme = theme;
       } catch (error) {
         root.dataset.theme = 'light';

@@ -10,15 +10,18 @@
 
 这次改版采用了 [Anthropic 的 frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design) 作为设计方法：先确定一个明确的视觉身份，再让一个元素承担记忆点，其他部分保持克制。
 
-最终方向是“墨光”：月白纸面、墨色文字、石青作为主色、朱砂只作为印章色。首页是一场安静的墨云场景——大字号宋体「云墨」、月亮、缓慢流动的墨云和红色印章。除此之外，页面以编辑式留白和阅读体验为主，不堆砌卡片和装饰。
+这版主题名为 **Field Notes**，方向从安静、偏文学的墨色，转向明亮、清新的技术编辑风：月白与薄荷色纸面、石青主色、电蓝辅助色，大量细网格、点阵、等宽元信息与克制的渐变。
 
-排版使用 Instrument Serif / Noto Serif SC 作为标题与展示字体，Instrument Sans + 系统中文字体作为界面与正文。所有 Web 字体由构建脚本自托管，不依赖外部字体 CDN。
+首页不再以大字号「云墨」作为主体，而是以一句写作主张作为主标题；右侧是一块由 Canvas 绘制的 **signal field**，由点阵波动、网格和指针反馈组成。主题默认浅色，深色模式仍然保留。
 
-参考案例：
+字体使用 Space Grotesk、Instrument Sans 和 JetBrains Mono，中文使用系统中文字体；所有 Web 字体由构建脚本自托管，不依赖外部字体 CDN。原先的 Noto Serif SC / Instrument Serif 依赖已移除。
 
-- [Rauno Freiberg](https://rauno.me)：克制的排版与有目的的交互细节
-- [Josh W. Comeau](https://www.joshwcomeau.com/)：阅读体验、动效与技术内容的组织方式
-- [Cyd Stumpel | Portfolio 2025](https://www.awwwards.com/sites/cyd-stumpel-portfolio-2025)：大字号身份感与个人网站的动效节奏
+参考方向：
+
+- [Anthropic frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design)：明确的视觉身份、单一记忆点、克制的细节
+- [GitHub](https://github.com)：明亮界面中的信息层级与等宽技术标签
+- [Stripe](https://stripe.com)：干净的渐变、产品级技术视觉
+- [Rauno Freiberg](https://rauno.me)：克制的交互动效与排版细节
 
 ## 仓库结构
 
@@ -74,16 +77,16 @@ tags:
 - `_config.yunmo.yml`：导航菜单、首页文案、GitHub / RSS 链接
 - `themes/yunmo/layout/`：页面模板（首页、文章、归档、分类、标签、404、搜索与移动菜单）
 - `themes/yunmo/source/css/main.css`：完整设计系统、响应式布局、动效与无障碍样式
-- `themes/yunmo/source/js/main.js`：主题切换、搜索、移动菜单、阅读进度、目录高亮、代码复制、首页指针视差
+- `themes/yunmo/source/js/main.js`：主题切换、搜索、移动菜单、阅读进度、目录高亮、代码复制、首页 signal field
 - `scripts/`：品牌 SVG 栅格化、Web 字体生成、Hexo 模板 helper
-- `brand/avatar.svg`：朱砂印章标识，生成头像、favicon、Apple Touch Icon 与 PWA 图标
+- `brand/avatar.svg`：Y 信号标识，生成头像、favicon、Apple Touch Icon 与 PWA 图标
 - `brand/og-cover.svg`：Open Graph / Twitter Card 社交封面
 
 当前特性：
 
 - 为云墨定制的完整 Hexo 主题，不再依赖 NexT
-- 首页墨云场景：宋体大字、月亮、墨云、悬浮视差；所有动效均尊重 `prefers-reduced-motion`
-- 自动跟随系统深浅色，也可以在页面内手动切换并记住选择
+- 首页 Field Notes hero：点阵 signal field、网格、指针交互和标题入场；所有动效均尊重 `prefers-reduced-motion`
+- 默认浅色，支持手动切换深色并记住选择
 - 全屏本地搜索（`search.json`）、RSS、Sitemap、robots.txt、自定义 404
 - 文章目录高亮、阅读进度、代码复制、图片懒加载
 - Open Graph / Twitter Card 与 WebSite / Person / BlogPosting 结构化数据

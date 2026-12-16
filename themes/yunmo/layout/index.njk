@@ -13,7 +13,10 @@
   <section class="home-writing" id="writing" aria-labelledby="writing-title">
     <div class="container">
       <header class="section-head">
-        <h2 class="section-title" id="writing-title">写作</h2>
+        <div>
+          <p class="section-kicker">Latest notes</p>
+          <h2 class="section-title" id="writing-title">写作</h2>
+        </div>
         <a class="text-link" href="{{ url_for('/archives/') }}">全部文章</a>
       </header>
 
@@ -63,6 +66,7 @@
   <section class="home-about" aria-labelledby="home-about-title">
     <div class="container home-about__inner">
       <div class="home-about__lead">
+        <p class="section-kicker">Profile</p>
         <h2 class="visually-hidden" id="home-about-title">关于云墨</h2>
         <p class="home-about__statement">{{ theme.home.statement | safe }}</p>
       </div>
@@ -70,7 +74,6 @@
         <p>{{ theme.home.intro }}</p>
         <a class="text-link" href="{{ url_for('/about/') }}">{{ theme.home.about_label }}</a>
       </div>
-      <img class="home-about__seal" src="{{ url_for('images/mark.png') }}" alt="" width="96" height="96">
     </div>
   </section>
 </main>

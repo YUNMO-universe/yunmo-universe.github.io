@@ -14,10 +14,18 @@ github: https://github.com/YUNMO-universe
 rss: /atom.xml
 
 hero:
-  signature: YunMo
-  tagline: 在代码与思考之间，记录真实发生的事。
+  eyebrow: Field notes / 2026
+  headline:
+    line1: 把复杂的事，
+    line2: 写清楚。
+  lede: 这里是云墨的技术笔记。记录编程实践、AI、工具与项目复盘，把不确定的探索整理成可以复用的路径。
+  primary_cta: 阅读笔记
+  secondary_cta: 关于我
+  now: KnoStack · LearnHarness
+  signature: 云墨 · 独立开发者 / 写作者
+  tagline: 代码、系统与思考的实验笔记。
 
 home:
-  statement: 写代码，也写那些<br>需要慢慢想清楚的事。
+  statement: 写代码，做工具，<br>也把思考写下来。
   intro: 我是云墨，独立开发者与写作者。这里记录技术实践、学习笔记，以及偶尔的生活观察。
   about_label: 了解云墨

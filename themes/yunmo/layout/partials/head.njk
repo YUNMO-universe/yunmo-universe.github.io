@@ -11,19 +11,17 @@
 {% set canonical = full_url_for(page.path) | replace('/index.html', '/') %}
 <link rel="canonical" href="{{ canonical }}">
 {% endif %}
-<meta name="theme-color" content="#f3f5f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070b09" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5fbf9">
 <meta name="application-name" content="{{ config.title }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('images/favicon-32x32.png') }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('images/favicon-16x16.png') }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('images/apple-touch-icon.png') }}">
 <link rel="manifest" href="{{ url_for('manifest.json') }}">
 <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ url_for('atom.xml') }}">
-<link rel="preload" href="{{ url_for('fonts/files/instrument-serif-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ url_for('fonts/files/noto-serif-sc-111-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ url_for('fonts/files/noto-serif-sc-116-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ url_for('fonts/noto-serif-sc.css') }}">
-<link rel="stylesheet" href="{{ url_for('fonts/instrument.css') }}">
+<link rel="preload" href="{{ url_for('fonts/files/space-grotesk-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('fonts/files/instrument-sans-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('fonts/files/jetbrains-mono-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('fonts/fonts.css') }}">
 <link rel="stylesheet" href="{{ url_for('css/main.css') }}">
 {% if config.meta_generator %}{{ meta_generator() }}{% endif %}
 <script type="application/ld+json">{{ json_ld(page) | safe }}</script>
